@@ -1,0 +1,187 @@
+/* Twin Lanterns — warm lantern-lit theme, system fonts only, fully offline. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(900px 480px at 18% -8%, rgba(242, 169, 59, 0.22), transparent 60%),
+    radial-gradient(900px 520px at 86% -10%, rgba(200, 109, 215, 0.18), transparent 60%),
+    linear-gradient(180deg, #1b1735 0%, #241b3d 55%, #17122b 100%);
+  color: #f6ead2;
+  min-height: 100vh;
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+}
+
+#app { max-width: 1240px; margin: 0 auto; width: 100%; }
+
+/* ---------- header HUD ---------- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  background: rgba(38, 28, 64, 0.82);
+  border: 1px solid rgba(255, 217, 77, 0.28);
+  border-radius: 16px;
+  padding: 10px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.brand h1 {
+  font-size: 30px;
+  letter-spacing: 0.5px;
+  color: #ffd94d;
+  text-shadow: 0 0 18px rgba(255, 180, 60, 0.55);
+  white-space: nowrap;
+}
+#level-name { font-size: 14.5px; color: #d9c9f2; margin-top: 1px; white-space: nowrap; }
+
+.counter-box { text-align: center; }
+#counter { font-size: 25px; font-weight: bold; color: #fff6dd; white-space: nowrap; }
+#pips { display: flex; gap: 5px; justify-content: center; margin-top: 5px; }
+#pips .pip {
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 2px solid rgba(255, 217, 77, 0.65);
+  background: transparent;
+}
+#pips .pip.found { background: #2ee66b; border-color: #2ee66b; box-shadow: 0 0 8px rgba(46, 230, 107, 0.8); }
+
+.timer-box { flex: 1 1 200px; min-width: 190px; }
+.timer-top { display: flex; justify-content: space-between; align-items: baseline; }
+.hud-label { font-size: 12.5px; text-transform: uppercase; letter-spacing: 1.6px; color: #b9a8dd; }
+#timer-text { font-size: 24px; font-weight: bold; font-variant-numeric: tabular-nums; }
+#timer-text.low { color: #ff5b6a; animation: pulse 0.7s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: 1; transform: scale(1); } to { opacity: 0.55; transform: scale(1.1); } }
+#timer-track {
+  height: 11px; border-radius: 6px; margin-top: 3px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+#timer-bar {
+  /* no width transition: the bar is redrawn every frame and must always
+     agree with the numeric timer, including in staged captures */
+  height: 100%; width: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, #2fb3a6, #7bc950, #ffd94d);
+}
+#timer-bar.low { background: linear-gradient(90deg, #d63a42, #ff8a5c); }
+#status-line { font-size: 13.5px; font-style: italic; color: #cfc0ec; margin-top: 4px; min-height: 17px; }
+
+.score-box { min-width: 104px; }
+.score-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+#score { font-size: 24px; font-weight: bold; color: #ffd94d; font-variant-numeric: tabular-nums; }
+#combo { font-size: 20px; font-weight: bold; color: #ff8fa3; }
+#combo.idle { color: #8d7fb8; font-size: 16px; }
+
+.controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  color: #2a1c10;
+  background: linear-gradient(180deg, #ffe9a8, #f2c14e);
+  border: 1px solid #b8860b;
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #9c6f14, 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #9c6f14; }
+button:disabled { opacity: 0.45; cursor: default; transform: none; }
+.level-btns { display: flex; gap: 5px; }
+.level-btn { padding: 8px 12px; background: linear-gradient(180deg, #4a3a72, #372a58); color: #e8ddff; border-color: #6a559e; box-shadow: 0 3px 0 #241a40; }
+.level-btn.active { background: linear-gradient(180deg, #ffe9a8, #f2c14e); color: #2a1c10; border-color: #b8860b; }
+
+/* ---------- stage ---------- */
+#stage {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+}
+.panel-wrap {
+  position: relative;
+  flex: 1 1 0;
+  border-radius: 14px;
+  padding: 7px;
+  background: linear-gradient(160deg, #4a3220, #2e1f14 60%, #4a3220);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 217, 77, 0.25);
+}
+.panel-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  cursor: crosshair;
+  background: #241b3d;
+}
+.panel-tag {
+  position: absolute;
+  top: 15px; left: 15px;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff6dd;
+  background: rgba(24, 16, 44, 0.78);
+  border: 1px solid rgba(255, 217, 77, 0.55);
+  border-radius: 999px;
+  padding: 3px 12px;
+  pointer-events: none;
+}
+.panel-tag.twin { color: #ffd94d; }
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 12, 36, 0.42);
+  border-radius: 14px;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  text-align: center;
+  background: rgba(34, 24, 60, 0.94);
+  border: 2px solid rgba(255, 217, 77, 0.7);
+  border-radius: 20px;
+  padding: 26px 44px 24px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 44px rgba(255, 190, 80, 0.25);
+  max-width: 460px;
+}
+#overlay-title { font-size: 34px; color: #ffd94d; text-shadow: 0 0 16px rgba(255, 180, 60, 0.5); }
+#overlay-stars { font-size: 44px; letter-spacing: 8px; color: #ffd94d; margin: 4px 0 2px; text-shadow: 0 0 18px rgba(255, 200, 60, 0.8); }
+#overlay-stars .dim { color: rgba(255, 255, 255, 0.22); text-shadow: none; }
+#overlay-text { font-size: 17px; line-height: 1.45; color: #efe6ff; margin-bottom: 16px; }
+.overlay-btns { display: flex; gap: 12px; justify-content: center; }
+.overlay-btns button { font-size: 17px; padding: 10px 20px; }
+
+#help {
+  margin-top: 11px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #a893cc;
+}
+
+@media (max-width: 860px) {
+  #stage { flex-direction: column; }
+  .brand h1 { font-size: 24px; }
+  #counter { font-size: 20px; }
+}
+
+/* On desktop widths the panels grow taller (a gentle vertical stretch of
+   the painted scene) so the stage fills the frame instead of floating in
+   empty bands. Difference coordinates and click mapping are unaffected:
+   clicks map through getBoundingClientRect into panel coordinates. */
+@media (min-width: 1280px) {
+  #app { max-width: 1256px; }
+  .panel-wrap canvas { aspect-ratio: 560 / 462; }
+}
