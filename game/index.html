@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Twin Lanterns</h1>
+      <p id="level-name">Level 1 · Night Market</p>
+    </div>
+
+    <div class="counter-box">
+      <div id="counter">7 differences left</div>
+      <div id="pips" aria-label="progress"></div>
+    </div>
+
+    <div class="timer-box">
+      <div class="timer-top">
+        <span class="hud-label">Time</span>
+        <span id="timer-text">3:00</span>
+      </div>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+      <div id="status-line">Find every change in the Twin.</div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-row"><span class="hud-label">Score</span><span id="score">0</span></div>
+      <div class="score-row"><span class="hud-label">Combo</span><span id="combo">—</span></div>
+    </div>
+
+    <nav class="controls">
+      <button id="hint-btn" type="button">Hint (3)</button>
+      <div class="level-btns" role="group" aria-label="level">
+        <button type="button" data-level="0" class="level-btn active">1</button>
+        <button type="button" data-level="1" class="level-btn">2</button>
+        <button type="button" data-level="2" class="level-btn">3</button>
+      </div>
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="mute-btn" type="button">Sound: On</button>
+    </nav>
+  </header>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption class="panel-tag">Original</figcaption>
+      <canvas id="panel-0" width="560" height="420"></canvas>
+    </figure>
+    <figure class="panel-wrap">
+      <figcaption class="panel-tag twin">Twin</figcaption>
+      <canvas id="panel-1" width="560" height="420"></canvas>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Scene complete!</h2>
+        <div id="overlay-stars">★★★</div>
+        <p id="overlay-text"></p>
+        <div class="overlay-btns">
+          <button id="overlay-next" type="button">Next level</button>
+          <button id="overlay-again" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="help">
+    Click either panel where they differ · hover for the magnifying lens ·
+    arrows + Enter to mark by keyboard · Tab switches panel · H hint · 1/2/3 level · R restart · M mute ·
+    a wrong click costs 5 seconds
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
